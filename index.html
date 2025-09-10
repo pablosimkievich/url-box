@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL BOX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body class="p-4 md:p-8">
+
+    <div id="app-container"
+        class="gameboy-screen w-full max-w-7xl mx-auto p-6 min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-6rem)]">
+        <header class="text-center mb-6">
+            <h1 class="text-xl md:text-xl">URL BOX</h1>
+        </header>
+
+        <!-- Controles para crear listas y cambiar tema -->
+        <div class="controls flex flex-wrap gap-4 items-center mb-8">
+            <div class="flex-grow flex gap-2">
+                <input type="text" id="new-list-title" class="pixel-input w-full" placeholder="Nueva lista...">
+                <button id="add-list-btn" class="pixel-button effect-3d whitespace-nowrap">Crear</button>
+            </div>
+            <div class="theme-switcher flex gap-2">
+                <button class="theme-btn w-8 h-8 border-2 border-black bg-[#9bbc0f]" data-theme="default"></button>
+                <button class="theme-btn w-8 h-8 border-2 border-black bg-[#e0c8b0]" data-theme="theme-sepia"></button>
+                <button class="theme-btn w-8 h-8 border-2 border-black bg-[#bdc3c7]" data-theme="theme-gray"></button>
+            </div>
+        </div>
+
+        <!-- Contenedor de las listas de URLs -->
+        <main id="lists-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <button class="delete-list-btn pixel-button effect-3d text-xs">X</button>
+            <!-- Las cajas de URLs se insertarán aquí  <button class="delete-list-btn pixel-button effect-3d text-xs">X</button>  -->
+        </main>
+    </div>
+
+    <!-- Modal para ver y editar una lista -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-content gameboy-screen p-6 max-h-[90vh] flex flex-col">
+            <button id="modal-close-btn" class="pixel-button effect-3d">X</button>
+            <input type="text" id="modal-title"
+                class="modal-title pixel-input text-xl mb-4 font-bold bg-transparent border-b-2 border-transparent focus:border-gray-500 outline-none w-full">
+
+            <div id="modal-urls-container" class="flex-grow overflow-y-auto mb-4 pr-2">
+                <!-- Los URLs se insertarán aquí -->
+            </div>
+
+            <div class="flex gap-2">
+                <input type="text" id="new-url-input" class="pixel-input w-full" placeholder="Añadir URL...">
+                <button id="add-url-btn" class="pixel-button effect-3d">Añadir</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-content gameboy-screen p-6 max-h-[90vh] flex flex-col">
+            <h3 class="modal-title text-center text-lg md:text-xl font-bold mb-4">Confirmar Acción</h3>
+            <p class="mb-6 text-center text-sm md:text-base">¿Estás seguro de que quieres borrar esta lista?</p>
+            <div class="flex justify-center gap-4">
+                <button id="confirm-delete-btn" class="pixel-button effect-3d">Sí, borrar</button>
+                <button id="cancel-delete-btn" class="pixel-button effect-3d">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    <script src="./app.js"></script>
+</body>
+
+</html>

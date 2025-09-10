@@ -1,0 +1,201 @@
+ /* Estilos personalizados para la estética Game Boy con 5 tonos */
+ :root {
+     --bg-darker: #0f380f;
+     --bg-dark: #306230;
+     --bg-light: #8bac0f;
+     --bg-lighter: #9bbc0f;
+     --bg-lightest: #cadc9f;
+     --pixel-size: 2px;
+ }
+
+ .theme-sepia {
+     --bg-darker: #4a2e1a;
+     --bg-dark: #805b40;
+     --bg-light: #e0c8b0;
+     --bg-lighter: #f0e0d0;
+     --bg-lightest: #fff8f0;
+ }
+
+ .theme-gray {
+     --bg-darker: #2c3e50;
+     --bg-dark: #56708f;
+     --bg-light: #bdc3c7;
+     --bg-lighter: #ecf0f1;
+     --bg-lightest: #ffffff;
+ }
+
+ body {
+     font-family: 'Press Start 2P', cursive;
+     background-color: var(--bg-darker);
+     color: var(--bg-darker);
+     /* transition: background-color 0.3s; */
+ }
+
+ .gameboy-screen {
+     background-color: var(--bg-lighter);
+     border: var(--pixel-size) solid var(--bg-darker);
+     box-shadow: inset 0 0 0 var(--pixel-size) var(--bg-dark);
+     /* transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s; */
+ }
+
+ /* Efecto 3D para botones y elementos */
+ .effect-3d {
+     background-color: var(--bg-light);
+     border-style: solid;
+     border-width: var(--pixel-size);
+     border-color: var(--bg-lighter) var(--bg-dark) var(--bg-dark) var(--bg-lighter);
+     box-shadow: inset 2px 2px 0 var(--bg-lightest);
+     /* transition: all 0.1s linear; */
+ }
+
+ .pixel-input {
+     background-color: var(--bg-lighter);
+     border: var(--pixel-size) solid var(--bg-dark);
+     padding: 8px 12px;
+     font-size: 11px;
+     outline: none;
+     box-shadow: inset 2px 2px var(--bg-darker);
+     /* transition: all 0.2s; */
+ }
+
+ .pixel-input:focus {
+     background-color: var(--bg-light);
+     box-shadow: inset 2px 2px var(--bg-dark);
+ }
+
+ .pixel-input::placeholder {
+     color: var(--bg-dark);
+     opacity: 0.8;
+     /* transition: color 0.3s; */
+ }
+
+ .pixel-button {
+     cursor: pointer;
+     padding: 8px 12px;
+     font-size: 11px;
+     display: inline-block;
+     /* justify-content: center;
+            align-items: center; */
+     margin-top: -5px;
+     margin-bottom: 18px;
+ }
+
+ .pixel-button:active {
+     border-color: var(--bg-dark) var(--bg-lighter) var(--bg-lighter) var(--bg-dark);
+     box-shadow: inset 2px 2px 0 var(--bg-darker);
+     transform: translate(1px, 1px);
+ }
+
+ .w-full {
+     margin-top: -5px;
+     margin-bottom: 15px;
+ }
+
+ .theme-switcher {
+     margin-bottom: 22px;
+ }
+
+ h3 {
+     background-color: var(--bg-darker);
+ }
+
+ .url-box {
+     cursor: pointer;
+     word-wrap: break-word;
+     min-height: 150px;
+     display: flex;
+     flex-direction: column;
+ }
+
+ .url-box-title {
+     font-size: 1rem;
+     margin-bottom: 0.5rem;
+     flex-shrink: 0;
+     word-break: break-all;
+     background-color: var(--bg-darker);
+     color: var(--bg-light);
+ }
+
+ .urls-in-box {
+     flex-grow: 1;
+     overflow-y: auto;
+     font-size: 10px;
+     padding-right: 4px;
+     /* Space for scrollbar */
+     background-color: var(--bg-lighter);
+     box-shadow: inset 2px 2px var(--bg-dark);
+     padding: 8px;
+ }
+
+ .url-in-box-item {
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+     opacity: 0.8;
+     padding-bottom: 2px;
+ }
+
+ .modal-content {
+     position: relative;
+     min-width: 80%;
+     max-width: 600px;
+ }
+
+ .modal-title {
+     background-color: var(--bg-darker);
+     color: var(--bg-lighter);
+     margin-bottom: 15px;
+     font-size: 16px;
+ }
+
+
+ #modal-close-btn {
+     position: absolute;
+     top: 8px;
+     right: 8px;
+     width: 32px;
+     height: 32px;
+     font-size: 14px;
+     margin-top: 12px;
+     margin-bottom: 12px;
+     margin-right: 16px;
+ }
+
+ /* Scrollbar estilo pixel */
+ ::-webkit-scrollbar {
+     width: 12px;
+ }
+
+ ::-webkit-scrollbar-track {
+     background: var(--bg-light);
+     border-left: var(--pixel-size) solid var(--bg-dark);
+ }
+
+ ::-webkit-scrollbar-thumb {
+     background: var(--bg-darker);
+     border: var(--pixel-size) solid var(--bg-light);
+ }
+
+ ::-webkit-scrollbar-thumb:hover {
+     background: var(--bg-dark);
+ }
+
+ .title-input {
+     width: 100%;
+     /* background: transparent; */
+     border: none;
+     border-bottom: var(--pixel-size) dotted var(--bg-dark);
+     font-family: 'Press Start 2P', cursive;
+     color: var(--bg-darker);
+     padding-left: 2px;
+     outline: none;
+     font-size: 1rem;
+ }
+
+ .title-input:focus {
+     border-bottom: var(--pixel-size) solid var(--bg-darker);
+ }
+
+ .hidden {
+     display: none;
+ }
